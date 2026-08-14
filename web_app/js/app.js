@@ -4,6 +4,7 @@ class QuizApp {
     this.currentQuestions = [];
     this.currentIndex = 0;
     this.userAnswers = {}; // questionIndex -> chosen option index
+    this.revealedQuestions = {}; // questionIndex -> is revealed
     this.highlightedOptionIndex = null;
     this.startTime = 0;
     this.timerInterval = null;
@@ -40,6 +41,7 @@ class QuizApp {
     this.explanationText = document.getElementById("explanation-text");
 
     this.prevBtn = document.getElementById("prev-btn");
+    this.revealBtn = document.getElementById("reveal-btn");
     this.nextBtn = document.getElementById("next-btn");
     this.backToMenuBtn = document.getElementById("back-to-menu-btn");
 
@@ -70,6 +72,9 @@ class QuizApp {
     }
     if (this.prevBtn) {
       this.prevBtn.addEventListener("click", () => this.previousQuestion());
+    }
+    if (this.revealBtn) {
+      this.revealBtn.addEventListener("click", () => this.revealCurrentAnswer());
     }
     if (this.nextBtn) {
       this.nextBtn.addEventListener("click", () => this.nextQuestion());
@@ -179,6 +184,7 @@ class QuizApp {
     this.currentQuestions = courseData.questions;
     this.currentIndex = 0;
     this.userAnswers = {};
+    this.revealedQuestions = {};
     this.highlightedOptionIndex = null;
     this.startTime = Date.now();
     this.elapsedSeconds = 0;
@@ -248,7 +254,8 @@ class QuizApp {
     // Options rendering
     const labels = ["A", "B", "C", "D"];
     const userChoice = this.userAnswers[this.currentIndex];
-    const isAnswered = userChoice !== undefined;
+    const isRevealed = !!this.revealedQuestions[this.currentIndex];
+    const isAnswered = userChoice !== undefined || isRevealed;
 
     this.optionsList.innerHTML = "";
 
@@ -260,7 +267,7 @@ class QuizApp {
       if (isAnswered) {
         if (i === q.answer_index) {
           optCard.classList.add("correct");
-        } else if (i === userChoice && i !== q.answer_index) {
+        } else if (userChoice !== undefined && i === userChoice && i !== q.answer_index) {
           optCard.classList.add("incorrect");
         }
       } else {
@@ -272,7 +279,7 @@ class QuizApp {
       optCard.innerHTML = `
         <div class="option-badge">${labelChar}</div>
         <div class="option-label">${optText}</div>
-        ${isAnswered && (i === q.answer_index || i === userChoice) ? `
+        ${isAnswered && (i === q.answer_index || (userChoice !== undefined && i === userChoice)) ? `
           <div class="indicator-icon">${i === q.answer_index ? '✓' : '✗'}</div>
         ` : ''}
       `;
@@ -291,14 +298,22 @@ class QuizApp {
 
     // Navigation buttons
     this.prevBtn.disabled = (this.currentIndex === 0);
+    if (this.revealBtn) {
+      this.revealBtn.disabled = isRevealed;
+    }
     this.nextBtn.innerHTML = (this.currentIndex === total - 1)
       ? `<span>Finish Quiz</span> ➔`
-      : `<span>Next Question</span> ➔`;
+      : `<span>Next</span> ➔`;
   }
 
   selectOption(optionIndex) {
     this.userAnswers[this.currentIndex] = optionIndex;
     this.highlightedOptionIndex = optionIndex;
+    this.renderQuiz();
+  }
+
+  revealCurrentAnswer() {
+    this.revealedQuestions[this.currentIndex] = true;
     this.renderQuiz();
   }
 

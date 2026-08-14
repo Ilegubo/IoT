@@ -9,6 +9,7 @@ class QuizSession:
         self.questions: List[Question] = questions
         self.current_index: int = 0
         self.user_answers: Dict[int, int] = {}  # index -> chosen option index
+        self.revealed_questions: Dict[int, bool] = {}  # index -> is revealed
         self.start_time: float = time.time()
         self.end_time: Optional[float] = None
 
@@ -29,6 +30,12 @@ class QuizSession:
         self.user_answers[self.current_index] = option_index
         correct_index = self.questions[self.current_index].answer_index
         return option_index == correct_index
+
+    def reveal_current_answer(self):
+        self.revealed_questions[self.current_index] = True
+
+    def is_current_revealed(self) -> bool:
+        return self.revealed_questions.get(self.current_index, False)
 
     def is_current_answered(self) -> bool:
         return self.current_index in self.user_answers
@@ -85,5 +92,6 @@ class QuizSession:
     def reset(self):
         self.current_index = 0
         self.user_answers.clear()
+        self.revealed_questions.clear()
         self.start_time = time.time()
         self.end_time = None

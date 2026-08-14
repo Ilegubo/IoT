@@ -22,6 +22,7 @@
           <label for="theme-dropdown">Theme:</label>
           <select id="theme-dropdown" class="theme-dropdown">
             <option value="dark modern">Dark Modern</option>
+            <option value="glassmorphism">Apple Liquid Glass</option>
             <option value="solarized dark">Solarized Dark</option>
             <option value="solarized light">Solarized Light</option>
             <option value="cursor dark">Cursor Dark</option>
@@ -85,15 +86,19 @@
         </div>
       </div>
 
-      <footer class="footer-row">
-        <button id="prev-btn" class="btn-secondary">
+      <div class="shortcut-hints-row">
+        Shortcuts: [A-D / 1-4] Select | [Space/Enter] Next | [Backspace] Previous
+      </div>
+
+      <footer class="footer-action-bar">
+        <button id="prev-btn" class="btn-nav btn-prev">
           ← Previous
         </button>
-        <div class="shortcut-hints">
-          Shortcuts: [A-D / 1-4] Select | [Space/Enter] Next | [Backspace] Previous | [↑/↓] Navigate
-        </div>
-        <button id="next-btn" class="btn-primary">
-          <span>Next Question</span> ➔
+        <button id="reveal-btn" class="btn-nav btn-reveal">
+          💡 Reveal
+        </button>
+        <button id="next-btn" class="btn-nav btn-next">
+          <span>Next</span> ➔
         </button>
       </footer>
     </section>

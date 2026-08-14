@@ -22,8 +22,62 @@ class ThemeConfig:
     border_color: str
     option_bg: str
     option_hover_bg: str
+    prev_btn_bg: str = "#991b1b"
+    prev_btn_text: str = "#ffffff"
+    reveal_btn_bg: str = "#d97706"
+    reveal_btn_text: str = "#ffffff"
 
 THEMES: Dict[str, ThemeConfig] = {
+    "dark modern": ThemeConfig(
+        name="Dark Modern",
+        key="dark modern",
+        is_dark=True,
+        bg_color="#0f172a",
+        surface_color="#1e293b",
+        surface_variant="#334155",
+        text_primary="#f8fafc",
+        text_secondary="#94a3b8",
+        accent="#818cf8",
+        accent_text="#0f172a",
+        correct_bg="#064e3b",
+        correct_border="#4ade80",
+        correct_text="#4ade80",
+        incorrect_bg="#7f1d1d",
+        incorrect_border="#f87171",
+        incorrect_text="#f87171",
+        border_color="#334155",
+        option_bg="#24334a",
+        option_hover_bg="#2e405c",
+        prev_btn_bg="#991b1b",
+        prev_btn_text="#ffffff",
+        reveal_btn_bg="#d97706",
+        reveal_btn_text="#ffffff"
+    ),
+    "glassmorphism": ThemeConfig(
+        name="Glassmorphism UI",
+        key="glassmorphism",
+        is_dark=True,
+        bg_color="#0b0f19",
+        surface_color="#1e293b",
+        surface_variant="#334155",
+        text_primary="#ffffff",
+        text_secondary="#cbd5e1",
+        accent="#38bdf8",
+        accent_text="#0b0f19",
+        correct_bg="#064e3b",
+        correct_border="#34d399",
+        correct_text="#34d399",
+        incorrect_bg="#7f1d1d",
+        incorrect_border="#f87171",
+        incorrect_text="#f87171",
+        border_color="#ffffff22",
+        option_bg="#1e293b",
+        option_hover_bg="#334155",
+        prev_btn_bg="#dc2626",
+        prev_btn_text="#ffffff",
+        reveal_btn_bg="#f59e0b",
+        reveal_btn_text="#ffffff"
+    ),
     "solarized dark": ThemeConfig(
         name="Solarized Dark",
         key="solarized dark",
@@ -43,7 +97,11 @@ THEMES: Dict[str, ThemeConfig] = {
         incorrect_text="#dc322f",
         border_color="#0f4b59",
         option_bg="#094352",
-        option_hover_bg="#0d5264"
+        option_hover_bg="#0d5264",
+        prev_btn_bg="#dc322f",
+        prev_btn_text="#ffffff",
+        reveal_btn_bg="#b58900",
+        reveal_btn_text="#ffffff"
     ),
     "solarized light": ThemeConfig(
         name="Solarized Light",
@@ -64,7 +122,11 @@ THEMES: Dict[str, ThemeConfig] = {
         incorrect_text="#aa1c1a",
         border_color="#d5ccb6",
         option_bg="#e8e1cd",
-        option_hover_bg="#ded5bf"
+        option_hover_bg="#ded5bf",
+        prev_btn_bg="#dc322f",
+        prev_btn_text="#ffffff",
+        reveal_btn_bg="#b58900",
+        reveal_btn_text="#ffffff"
     ),
     "cursor dark": ThemeConfig(
         name="Cursor Dark",
@@ -85,7 +147,11 @@ THEMES: Dict[str, ThemeConfig] = {
         incorrect_text="#f87171",
         border_color="#2a3036",
         option_bg="#1d2226",
-        option_hover_bg="#282f34"
+        option_hover_bg="#282f34",
+        prev_btn_bg="#ef4444",
+        prev_btn_text="#ffffff",
+        reveal_btn_bg="#f59e0b",
+        reveal_btn_text="#ffffff"
     ),
     "light modern": ThemeConfig(
         name="Light Modern",
@@ -106,28 +172,11 @@ THEMES: Dict[str, ThemeConfig] = {
         incorrect_text="#b91c1c",
         border_color="#e2e8f0",
         option_bg="#f8fafc",
-        option_hover_bg="#f1f5f9"
-    ),
-    "dark modern": ThemeConfig(
-        name="Dark Modern",
-        key="dark modern",
-        is_dark=True,
-        bg_color="#0f172a",
-        surface_color="#1e293b",
-        surface_variant="#334155",
-        text_primary="#f8fafc",
-        text_secondary="#94a3b8",
-        accent="#818cf8",
-        accent_text="#0f172a",
-        correct_bg="#064e3b",
-        correct_border="#4ade80",
-        correct_text="#4ade80",
-        incorrect_bg="#7f1d1d",
-        incorrect_border="#f87171",
-        incorrect_text="#f87171",
-        border_color="#334155",
-        option_bg="#24334a",
-        option_hover_bg="#2e405c"
+        option_hover_bg="#f1f5f9",
+        prev_btn_bg="#f43f5e",
+        prev_btn_text="#ffffff",
+        reveal_btn_bg="#d97706",
+        reveal_btn_text="#ffffff"
     )
 }
 

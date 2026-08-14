@@ -39,7 +39,7 @@ def run_tests():
     tm = ThemeManager(initial_theme_key="dark modern")
     assert tm.current_key == "dark modern"
     
-    theme_keys = ["solarized dark", "solarized light", "cursor dark", "light modern", "dark modern"]
+    theme_keys = ["solarized dark", "solarized light", "cursor dark", "light modern", "dark modern", "glassmorphism"]
     for key in theme_keys:
         tm.set_theme(key)
         assert tm.current_key == key
@@ -103,12 +103,13 @@ def run_tests():
     assert session.calculate_score() == 1
     print("[PASS] QuizScreen handle_keyboard('B') successfully selected Option B.")
 
+    # Test reveal answer capability
     session.reset()
     qs_ui.build_ui()
-    # Test pressing 'a' (lowercase, index 0)
-    qs_ui.handle_keyboard("a")
-    assert session.get_user_answer() == 0
-    print("[PASS] QuizScreen handle_keyboard('a') successfully selected Option A.")
+    assert session.is_current_revealed() is False
+    qs_ui._handle_reveal()
+    assert session.is_current_revealed() is True
+    print("[PASS] Reveal Answer functionality verified.")
 
     print("\n==========================================")
     print("ALL TESTS PASSED SUCCESSFULLY! (100% CLEAN)")

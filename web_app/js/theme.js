@@ -18,7 +18,37 @@ const THEME_CONFIGS = {
       "--incorrect-text": "#f87171",
       "--border-color": "#334155",
       "--option-bg": "#24334a",
-      "--option-hover-bg": "#2e405c"
+      "--option-hover-bg": "#2e405c",
+      "--prev-btn-bg": "#991b1b",
+      "--prev-btn-text": "#ffffff",
+      "--reveal-btn-bg": "#d97706",
+      "--reveal-btn-text": "#ffffff"
+    }
+  },
+  "glassmorphism": {
+    name: "Apple Liquid Glass",
+    isDark: true,
+    tokens: {
+      "--bg-color": "#070a12",
+      "--surface-color": "rgba(255, 255, 255, 0.08)",
+      "--surface-variant": "rgba(255, 255, 255, 0.15)",
+      "--text-primary": "#ffffff",
+      "--text-secondary": "#cbd5e1",
+      "--accent": "#38bdf8",
+      "--accent-text": "#070a12",
+      "--correct-bg": "rgba(16, 185, 129, 0.25)",
+      "--correct-border": "#34d399",
+      "--correct-text": "#34d399",
+      "--incorrect-bg": "rgba(239, 68, 68, 0.25)",
+      "--incorrect-border": "#f87171",
+      "--incorrect-text": "#f87171",
+      "--border-color": "rgba(255, 255, 255, 0.22)",
+      "--option-bg": "rgba(255, 255, 255, 0.06)",
+      "--option-hover-bg": "rgba(255, 255, 255, 0.16)",
+      "--prev-btn-bg": "#dc2626",
+      "--prev-btn-text": "#ffffff",
+      "--reveal-btn-bg": "#d97706",
+      "--reveal-btn-text": "#ffffff"
     }
   },
   "solarized dark": {
@@ -40,7 +70,11 @@ const THEME_CONFIGS = {
       "--incorrect-text": "#dc322f",
       "--border-color": "#0f4b59",
       "--option-bg": "#094352",
-      "--option-hover-bg": "#0d5264"
+      "--option-hover-bg": "#0d5264",
+      "--prev-btn-bg": "#dc322f",
+      "--prev-btn-text": "#ffffff",
+      "--reveal-btn-bg": "#b58900",
+      "--reveal-btn-text": "#ffffff"
     }
   },
   "solarized light": {
@@ -62,7 +96,11 @@ const THEME_CONFIGS = {
       "--incorrect-text": "#aa1c1a",
       "--border-color": "#d5ccb6",
       "--option-bg": "#e8e1cd",
-      "--option-hover-bg": "#ded5bf"
+      "--option-hover-bg": "#ded5bf",
+      "--prev-btn-bg": "#dc322f",
+      "--prev-btn-text": "#ffffff",
+      "--reveal-btn-bg": "#b58900",
+      "--reveal-btn-text": "#ffffff"
     }
   },
   "cursor dark": {
@@ -84,7 +122,11 @@ const THEME_CONFIGS = {
       "--incorrect-text": "#f87171",
       "--border-color": "#2a3036",
       "--option-bg": "#1d2226",
-      "--option-hover-bg": "#282f34"
+      "--option-hover-bg": "#282f34",
+      "--prev-btn-bg": "#ef4444",
+      "--prev-btn-text": "#ffffff",
+      "--reveal-btn-bg": "#f59e0b",
+      "--reveal-btn-text": "#ffffff"
     }
   },
   "light modern": {
@@ -106,7 +148,11 @@ const THEME_CONFIGS = {
       "--incorrect-text": "#b91c1c",
       "--border-color": "#e2e8f0",
       "--option-bg": "#f8fafc",
-      "--option-hover-bg": "#f1f5f9"
+      "--option-hover-bg": "#f1f5f9",
+      "--prev-btn-bg": "#f43f5e",
+      "--prev-btn-text": "#ffffff",
+      "--reveal-btn-bg": "#d97706",
+      "--reveal-btn-text": "#ffffff"
     }
   }
 };
@@ -129,6 +175,12 @@ class ThemeManager {
 
     for (const [prop, val] of Object.entries(theme.tokens)) {
       root.style.setProperty(prop, val);
+    }
+
+    if (themeKey === "glassmorphism") {
+      document.body.classList.add("glassmorphism-active");
+    } else {
+      document.body.classList.remove("glassmorphism-active");
     }
 
     if (theme.isDark) {

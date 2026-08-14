@@ -154,7 +154,8 @@ class QuizScreen(ft.Container):
 
         # Options Container
         user_choice = self.session.get_user_answer()
-        is_answered = user_choice is not None
+        is_revealed = self.session.is_current_revealed()
+        is_answered = (user_choice is not None) or is_revealed
 
         option_cards = []
         labels = ["A", "B", "C", "D"]
@@ -179,7 +180,7 @@ class QuizScreen(ft.Container):
                     text_color = theme.correct_text
                     badge_bg = theme.correct_border
                     badge_text_color = "#ffffff"
-                elif i == user_choice and i != question.answer_index:
+                elif user_choice is not None and i == user_choice and i != question.answer_index:
                     # Incorrect Selected Answer (Subtle Red)
                     bg = theme.incorrect_bg
                     border_color = theme.incorrect_border
@@ -215,12 +216,12 @@ class QuizScreen(ft.Container):
                         weight=ft.FontWeight.W_500 if (is_answered and (i == question.answer_index or i == user_choice)) else ft.FontWeight.NORMAL,
                         expand=True
                     ),
-                    # Subtle icon indicator when answered
+                    # Subtle icon indicator when answered/revealed
                     ft.Icon(
                         ft.Icons.CHECK_CIRCLE_ROUNDED if i == question.answer_index else ft.Icons.CANCEL_ROUNDED,
                         color=theme.correct_border if i == question.answer_index else theme.incorrect_border,
                         size=20,
-                        visible=is_answered and (i == question.answer_index or i == user_choice)
+                        visible=is_answered and (i == question.answer_index or (user_choice is not None and i == user_choice))
                     )
                 ],
                 alignment=ft.MainAxisAlignment.START,
@@ -237,7 +238,7 @@ class QuizScreen(ft.Container):
             )
             option_cards.append(opt_card)
 
-        # Explanation box if answered
+        # Explanation box if answered or revealed
         explanation_box = ft.Container()
         if is_answered and question.explanation:
             explanation_box = ft.Container(
@@ -261,15 +262,33 @@ class QuizScreen(ft.Container):
                 border_radius=10
             )
 
-        # Navigation Controls Footer
-        prev_btn = ft.OutlinedButton(
+        # Navigation Controls Footer (Single Line Alignment)
+        prev_btn = ft.ElevatedButton(
             content=ft.Row([
-                ft.Icon(ft.Icons.ARROW_BACK, size=14, color=theme.text_primary),
-                ft.Text("Previous", size=13, color=theme.text_primary)
-            ]),
-            style=ft.ButtonStyle(side=ft.BorderSide(1, theme.border_color)),
+                ft.Icon(ft.Icons.ARROW_BACK, size=14, color=theme.prev_btn_text),
+                ft.Text("Previous", size=13, weight=ft.FontWeight.BOLD, color=theme.prev_btn_text)
+            ], spacing=4),
+            style=ft.ButtonStyle(
+                bgcolor=theme.prev_btn_bg,
+                color=theme.prev_btn_text,
+                padding=ft.Padding.symmetric(horizontal=16, vertical=14)
+            ),
             on_click=lambda _: self._handle_previous(),
             disabled=(curr_idx == 0)
+        )
+
+        reveal_btn = ft.ElevatedButton(
+            content=ft.Row([
+                ft.Icon(ft.Icons.LIGHTBULB_OUTLINE_ROUNDED, size=14, color=theme.reveal_btn_text),
+                ft.Text("Reveal Answer", size=13, weight=ft.FontWeight.BOLD, color=theme.reveal_btn_text)
+            ], spacing=4),
+            style=ft.ButtonStyle(
+                bgcolor=theme.reveal_btn_bg,
+                color=theme.reveal_btn_text,
+                padding=ft.Padding.symmetric(horizontal=16, vertical=14)
+            ),
+            on_click=lambda _: self._handle_reveal(),
+            disabled=is_revealed
         )
 
         next_text = "Finish Quiz" if (curr_idx == total_q - 1) else "Next Question"
@@ -277,29 +296,32 @@ class QuizScreen(ft.Container):
             content=ft.Row([
                 ft.Text(next_text, size=14, weight=ft.FontWeight.BOLD, color=theme.accent_text),
                 ft.Icon(ft.Icons.ARROW_FORWARD, size=14, color=theme.accent_text)
-            ]),
+            ], spacing=4),
             style=ft.ButtonStyle(
                 bgcolor=theme.accent,
                 color=theme.accent_text,
-                padding=ft.Padding.symmetric(horizontal=24, vertical=16)
+                padding=ft.Padding.symmetric(horizontal=20, vertical=14)
             ),
             on_click=lambda _: self._handle_next()
         )
 
-        footer = ft.Row(
+        footer_buttons = ft.Row(
             alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
             controls=[
                 prev_btn,
-                ft.Row(
-                    controls=[
-                        ft.Text(
-                            "Shortcuts: [A-D / 1-4] Select  |  [Space/Enter] Next  |  [Backspace] Previous  |  [↑/↓] Navigate",
-                            size=11,
-                            color=theme.text_secondary
-                        )
-                    ]
-                ),
+                reveal_btn,
                 next_btn
+            ]
+        )
+
+        shortcut_hints = ft.Row(
+            alignment=ft.MainAxisAlignment.CENTER,
+            controls=[
+                ft.Text(
+                    "Shortcuts: [A-D / 1-4] Select  |  [Space/Enter] Next  |  [Backspace] Previous",
+                    size=11,
+                    color=theme.text_secondary
+                )
             ]
         )
 
@@ -312,8 +334,9 @@ class QuizScreen(ft.Container):
                 question_card,
                 ft.Column(controls=option_cards, spacing=10),
                 explanation_box,
-                ft.Container(height=8),
-                footer
+                ft.Container(height=4),
+                shortcut_hints,
+                footer_buttons
             ],
             scroll=ft.ScrollMode.AUTO,
             spacing=14
@@ -323,6 +346,14 @@ class QuizScreen(ft.Container):
         # Allow selecting/changing option
         self.session.select_option(option_index)
         self.highlighted_option_index = option_index
+        self.build_ui()
+        try:
+            self.update()
+        except Exception:
+            pass
+
+    def _handle_reveal(self):
+        self.session.reveal_current_answer()
         self.build_ui()
         try:
             self.update()
