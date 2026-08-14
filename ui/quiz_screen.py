@@ -70,7 +70,7 @@ class QuizScreen(ft.Container):
                     controls=[
                         ft.Icon(ft.Icons.TIMER_OUTLINED, size=16, color=theme.text_secondary),
                         ft.Text(
-                            f"{self.session.get_elapsed_seconds()}s",
+                            self.session.get_formatted_time(),
                             size=13,
                             color=theme.text_secondary,
                             weight=ft.FontWeight.W_500

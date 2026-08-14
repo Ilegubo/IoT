@@ -1,5 +1,6 @@
 import sys
 import os
+import time
 
 # Ensure root directory is in sys.path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -76,6 +77,15 @@ def run_tests():
     expected_acc = (1 / len(iot_qs)) * 100.0
     assert abs(acc - expected_acc) < 0.01
     print(f"[PASS] Quiz Accuracy calculation verified: {acc:.2f}%")
+
+    # Test formatted time
+    session.start_time = time.time() - 3665  # 1h 01m 05s
+    assert session.get_formatted_time() == "1h 01m 05s"
+    session.start_time = time.time() - 75    # 1m 15s
+    assert session.get_formatted_time() == "1m 15s"
+    session.start_time = time.time() - 15    # 15s
+    assert session.get_formatted_time() == "15s"
+    print("[PASS] Time formatting (hr, min, sec) verified.")
 
     # Reset
     session.reset()

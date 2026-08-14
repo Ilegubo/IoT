@@ -29,7 +29,7 @@ class ResultScreen(ft.Container):
         accuracy = self.session.get_accuracy()
         score = self.session.calculate_score()
         total = self.session.total_questions
-        seconds = self.session.get_elapsed_seconds()
+        formatted_time = self.session.get_formatted_time()
 
         # Grade / Rating
         if accuracy >= 90:
@@ -65,7 +65,7 @@ class ResultScreen(ft.Container):
                             ft.Text(f"/ {total}", size=24, weight=ft.FontWeight.W_500, color=theme.text_secondary)
                         ]
                     ),
-                    ft.Text(f"Accuracy: {accuracy:.1f}%  |  Time: {seconds}s", size=14, color=theme.text_secondary),
+                    ft.Text(f"Accuracy: {accuracy:.1f}%  |  Time: {formatted_time}", size=14, color=theme.text_secondary),
                 ]
             ),
             padding=28,

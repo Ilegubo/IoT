@@ -187,12 +187,26 @@ class QuizApp {
     this.showScreen("quiz");
   }
 
+  formatElapsedTime(totalSeconds) {
+    const hrs = Math.floor(totalSeconds / 3600);
+    const mins = Math.floor((totalSeconds % 3600) / 60);
+    const secs = totalSeconds % 60;
+
+    if (hrs > 0) {
+      return `${hrs}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+    } else if (mins > 0) {
+      return `${mins}m ${String(secs).padStart(2, '0')}s`;
+    } else {
+      return `${secs}s`;
+    }
+  }
+
   startTimer() {
     this.stopTimer();
     this.timerInterval = setInterval(() => {
       this.elapsedSeconds = Math.floor((Date.now() - this.startTime) / 1000);
       if (this.timerDisplay) {
-        this.timerDisplay.textContent = `${this.elapsedSeconds}s`;
+        this.timerDisplay.textContent = this.formatElapsedTime(this.elapsedSeconds);
       }
     }, 1000);
   }
@@ -212,7 +226,7 @@ class QuizApp {
     // Header stats
     const courseInfo = QUIZ_DATASET[this.selectedCourseKey];
     this.coursePill.textContent = (courseInfo && courseInfo.course) ? courseInfo.course.toUpperCase() : this.selectedCourseKey.toUpperCase();
-    this.timerDisplay.textContent = `${this.elapsedSeconds}s`;
+    this.timerDisplay.textContent = this.formatElapsedTime(this.elapsedSeconds);
 
     const answeredCount = Object.keys(this.userAnswers).length;
     let score = 0;
@@ -341,7 +355,7 @@ class QuizApp {
       <div class="badge-icon">${badgeIcon}</div>
       <div class="badge-title">${badgeTitle}</div>
       <div class="score-display">${score} <span>/ ${total}</span></div>
-      <div class="score-meta">Accuracy: ${accuracy.toFixed(1)}% | Time: ${this.elapsedSeconds}s</div>
+      <div class="score-meta">Accuracy: ${accuracy.toFixed(1)}% | Time: ${this.formatElapsedTime(this.elapsedSeconds)}</div>
     `;
 
     this.reviewList.innerHTML = "";

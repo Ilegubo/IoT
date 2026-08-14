@@ -69,6 +69,19 @@ class QuizSession:
         end = self.end_time if self.end_time is not None else time.time()
         return max(0, int(end - self.start_time))
 
+    def get_formatted_time(self) -> str:
+        total_seconds = self.get_elapsed_seconds()
+        hrs = total_seconds // 3600
+        mins = (total_seconds % 3600) // 60
+        secs = total_seconds % 60
+
+        if hrs > 0:
+            return f"{hrs}h {mins:02d}m {secs:02d}s"
+        elif mins > 0:
+            return f"{mins}m {secs:02d}s"
+        else:
+            return f"{secs}s"
+
     def reset(self):
         self.current_index = 0
         self.user_answers.clear()
