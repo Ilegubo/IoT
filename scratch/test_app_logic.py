@@ -15,7 +15,7 @@ def run_tests():
     print("==========================================")
 
     # 1. Test JSON Question Data Loading
-    courses = ["iot", "ml", "dsp", "routing"]
+    courses = ["iot", "iot_subjective", "ml", "dsp", "routing"]
     for c_key in courses:
         questions = load_questions_for_course(c_key)
         assert len(questions) > 0, f"Failed to load questions for course '{c_key}'"
@@ -25,7 +25,8 @@ def run_tests():
         for q in questions:
             assert isinstance(q.id, int), f"Invalid ID in {q}"
             assert len(q.text) > 0, f"Empty text in {q}"
-            assert len(q.options) >= 2, f"Fewer than 2 options in {q}"
+            if c_key != "iot_subjective":
+                assert len(q.options) >= 2, f"Fewer than 2 options in {q}"
             assert 0 <= q.answer_index < len(q.options), f"Invalid answer_index in {q}"
     
     # 2. Test IoT Question Specifics

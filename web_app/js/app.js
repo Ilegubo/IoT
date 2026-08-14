@@ -64,6 +64,20 @@ class QuizApp {
       });
     }
 
+    // Timer Toggle
+    if (this.timerToggle) {
+      this.timerToggle.checked = this.timerEnabled;
+      this.timerToggle.addEventListener("change", (e) => {
+        this.timerEnabled = e.target.checked;
+      });
+    }
+
+    // Clear Cache Button
+    const clearCacheBtn = document.getElementById("clear-cache-btn");
+    if (clearCacheBtn) {
+      clearCacheBtn.addEventListener("click", () => this.clearCache());
+    }
+
     // Start Quiz Button
     if (this.startQuizBtn) {
       this.startQuizBtn.addEventListener("click", () => this.startQuiz());
@@ -131,9 +145,16 @@ class QuizApp {
     const courses = [
       {
         key: "iot",
-        title: "Internet of Things (IoT)",
+        title: "IoT Multiple Choice Exam",
         icon: "📡",
-        description: "6LoWPAN, MQTT, CoAP, LoRaWAN, Sensors & Edge Gateways",
+        description: "25 Official ENCE 356 Multiple Choice Revision Questions",
+        featured: true
+      },
+      {
+        key: "iot_subjective",
+        title: "IoT Subjective & Applied Design Exam",
+        icon: "📝",
+        description: "Section B (Essay) & Section C (Applied Design) Exam Questions with Model Answers",
         featured: true
       },
       {
@@ -211,7 +232,115 @@ class QuizApp {
     this.showScreen("quiz");
   }
 
+  showToast(message, type = "success") {
+    const container = document.getElementById("toast-container");
+    if (!container) return;
+
+    const toast = document.createElement("div");
+    toast.className = `toast-message ${type}`;
+    toast.innerHTML = `
+      <span class="toast-icon">${type === 'success' ? '✅' : 'ℹ️'}</span>
+      <span class="toast-text">${message}</span>
+    `;
+
+    container.appendChild(toast);
+    setTimeout(() => toast.classList.add("show"), 10);
+
+    setTimeout(() => {
+      toast.classList.remove("show");
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
+  }
+
+  clearCache() {
+    try {
+      localStorage.clear();
+      sessionStorage.clear();
+      if ('caches' in window) {
+        caches.keys().then(names => {
+          names.forEach(name => caches.delete(name));
+        });
+      }
+    } catch (e) {
+      console.error("Cache clear error:", e);
+    }
+    
+    // Display Toast Feedback
+    this.showToast("Browser cache & local storage cleared successfully!", "success");
+
+    // Reset settings
+    setTimeout(() => {
+      this.selectedCourseKey = "iot";
+      this.timerEnabled = true;
+      const timerToggle = document.getElementById("timer-toggle");
+      if (timerToggle) timerToggle.checked = true;
+      this.renderMenu();
+    }, 500);
+  }
+
+  formatMarkdownText(text) {
+    if (!text) return "";
+    let lines = text.split("\n");
+    let inTable = false;
+    let html = "";
+    let tableRows = [];
+
+    const flushTable = () => {
+      if (tableRows.length === 0) return;
+      html += '<div class="table-responsive"><table class="markdown-table">';
+      tableRows.forEach(row => {
+        if (row.type === "header") {
+          html += "<thead><tr>" + row.cells.map(c => `<th>${c}</th>`).join("") + "</tr></thead><tbody>";
+        } else {
+          html += "<tr>" + row.cells.map(c => `<td>${c}</td>`).join("") + "</tr>";
+        }
+      });
+      html += "</tbody></table></div>";
+      tableRows = [];
+      inTable = false;
+    };
+
+    lines.forEach(line => {
+      let trimmed = line.trim();
+      if (trimmed.startsWith("|") && trimmed.includes("|")) {
+        if (trimmed.includes("---")) return;
+        let parts = trimmed.split("|");
+        if (parts.length >= 3) {
+          let cells = parts.slice(1, -1).map(c => c.trim());
+          if (!inTable) {
+            inTable = true;
+            tableRows = [];
+            tableRows.push({ type: "header", cells });
+          } else {
+            tableRows.push({ type: "data", cells });
+          }
+          return;
+        }
+      }
+      
+      if (inTable) {
+        flushTable();
+      }
+      if (trimmed.startsWith("### ")) {
+        html += `<h4 class="md-heading">${trimmed.replace("### ", "")}</h4>`;
+      } else if (trimmed.startsWith("• ")) {
+        html += `<p class="md-bullet">• ${trimmed.replace("• ", "")}</p>`;
+      } else if (trimmed !== "") {
+        html += `<p class="md-paragraph">${trimmed}</p>`;
+      }
+    });
+
+    if (inTable) {
+      flushTable();
+    }
+
+    return html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  }
+
   formatElapsedTime(totalSeconds) {
+    if (!this.timerEnabled) {
+      return "Timer Off";
+    }
     const hrs = Math.floor(totalSeconds / 3600);
     const mins = Math.floor((totalSeconds % 3600) / 60);
     const secs = totalSeconds % 60;
@@ -316,7 +445,7 @@ class QuizApp {
     // Explanation Box
     if (isAnswered && q.explanation) {
       this.explanationBox.classList.remove("hidden");
-      this.explanationText.textContent = q.explanation;
+      this.explanationText.innerHTML = this.formatMarkdownText(q.explanation);
     } else {
       this.explanationBox.classList.add("hidden");
     }

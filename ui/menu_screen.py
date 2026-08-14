@@ -6,9 +6,16 @@ from models.question import load_questions_for_course
 COURSES = [
     {
         "key": "iot",
-        "title": "Internet of Things (IoT)",
+        "title": "IoT Multiple Choice Exam",
         "icon": ft.Icons.SENSORS_ROUNDED,
-        "description": "6LoWPAN, MQTT, CoAP, LoRaWAN, Sensors & Edge Gateways",
+        "description": "25 Official ENCE 356 Multiple Choice Revision Questions",
+        "featured": True
+    },
+    {
+        "key": "iot_subjective",
+        "title": "IoT Subjective & Applied Design Exam",
+        "icon": ft.Icons.ASSIGNMENT_ROUNDED,
+        "description": "Section B (Essay) & Section C (Applied Design) Exam Questions with Model Answers",
         "featured": True
     },
     {
@@ -35,11 +42,12 @@ COURSES = [
 ]
 
 class MenuScreen(ft.Container):
-    def __init__(self, theme_manager: ThemeManager, on_start_quiz: Callable[[str, str], None]):
+    def __init__(self, theme_manager: ThemeManager, on_start_quiz: Callable[[str, str, bool], None]):
         super().__init__()
         self.theme_manager = theme_manager
         self.on_start_quiz = on_start_quiz
         self.selected_course_key = "iot"
+        self.timer_enabled: bool = True
         self.expand = True
 
         self.theme_manager.add_listener(self.apply_theme)
@@ -87,6 +95,15 @@ class MenuScreen(ft.Container):
         self.cards_column = ft.Column(spacing=14)
         self._refresh_course_cards(theme)
 
+        # Timer Toggle Control
+        self.timer_switch = ft.Switch(
+            label="Enable Quiz Timer",
+            value=self.timer_enabled,
+            active_color=theme.accent,
+            label_text_style=ft.TextStyle(color=theme.text_primary, size=13, weight=ft.FontWeight.W_500),
+            on_change=self._handle_timer_toggle
+        )
+
         # Start Button
         self.start_button = ft.ElevatedButton(
             content=ft.Row(
@@ -112,11 +129,13 @@ class MenuScreen(ft.Container):
                 ft.Divider(height=24, color=theme.border_color),
                 header_text,
                 self.cards_column,
-                ft.Container(height=16),
+                ft.Container(height=8),
+                ft.Row([self.timer_switch], alignment=ft.MainAxisAlignment.CENTER),
+                ft.Container(height=8),
                 ft.Row([self.start_button], alignment=ft.MainAxisAlignment.CENTER)
             ],
             scroll=ft.ScrollMode.AUTO,
-            spacing=16
+            spacing=14
         )
 
     def _build_theme_dropdown(self, theme: ThemeConfig) -> ft.Container:
@@ -137,7 +156,25 @@ class MenuScreen(ft.Container):
             label_style=ft.TextStyle(color=theme.text_secondary, size=11),
             on_select=self._handle_theme_change
         )
-        return ft.Container(content=self.theme_dd)
+
+        clear_cache_btn = ft.OutlinedButton(
+            content=ft.Row([
+                ft.Icon(ft.Icons.DELETE_SWEEP_ROUNDED, size=16, color=theme.text_primary),
+                ft.Text("Clear Cache", size=12, color=theme.text_primary)
+            ], spacing=4),
+            style=ft.ButtonStyle(
+                shape=ft.RoundedRectangleBorder(radius=8),
+                side=ft.BorderSide(1, theme.border_color)
+            ),
+            on_click=self._handle_clear_cache
+        )
+
+        return ft.Container(
+            content=ft.Row([
+                self.theme_dd,
+                clear_cache_btn
+            ], spacing=8, alignment=ft.MainAxisAlignment.END)
+        )
 
     def _handle_theme_change(self, e):
         new_theme = e.control.value
@@ -220,9 +257,26 @@ class MenuScreen(ft.Container):
         if self.page:
             self.update()
 
+    def _handle_timer_toggle(self, e):
+        self.timer_enabled = e.control.value
+
+    def _handle_clear_cache(self, e):
+        self.selected_course_key = "iot"
+        self.timer_enabled = True
+        if hasattr(self, "timer_switch"):
+            self.timer_switch.value = True
+        self._refresh_course_cards(self.theme_manager.current_theme)
+        if self.page:
+            self.page.snack_bar = ft.SnackBar(
+                content=ft.Text("Cache and settings cleared successfully!"),
+                bgcolor=self.theme_manager.current_theme.accent
+            )
+            self.page.snack_bar.open = True
+            self.update()
+
     def _handle_start(self, e):
         course_info = next((c for c in COURSES if c["key"] == self.selected_course_key), COURSES[0])
-        self.on_start_quiz(course_info["key"], course_info["title"])
+        self.on_start_quiz(course_info["key"], course_info["title"], self.timer_enabled)
 
     def apply_theme(self, theme: ThemeConfig):
         self.bgcolor = theme.bg_color

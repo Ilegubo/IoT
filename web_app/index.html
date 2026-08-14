@@ -33,6 +33,7 @@
             <option value="cursor dark">Cursor Dark</option>
             <option value="light modern">Light Modern</option>
           </select>
+          <button id="clear-cache-btn" class="btn-clear-cache" title="Clear browser cache & local storage">🗑️ Clear Cache</button>
         </div>
       </header>
 
@@ -42,6 +43,13 @@
 
       <div id="course-cards-container" class="cards-grid">
         <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <div class="timer-toggle-row">
+        <label class="timer-toggle-label">
+          <input type="checkbox" id="timer-toggle" checked />
+          <span>Enable Quiz Timer</span>
+        </label>
       </div>
 
       <div style="display: flex; justify-content: center; margin-top: 10px;">
@@ -74,20 +82,22 @@
         </div>
       </div>
 
-      <article class="question-card">
-        <span id="question-category" class="category-tag">NETWORK PROTOCOLS</span>
-        <h2 id="question-text" class="question-text">Question text goes here...</h2>
-      </article>
+      <div class="quiz-body-container">
+        <article class="question-card">
+          <span id="question-category" class="category-tag">NETWORK PROTOCOLS</span>
+          <h2 id="question-text" class="question-text">Question text goes here...</h2>
+        </article>
 
-      <div id="options-list" class="options-list">
-        <!-- Rendered dynamically by JavaScript -->
-      </div>
+        <div id="options-list" class="options-list">
+          <!-- Rendered dynamically by JavaScript -->
+        </div>
 
-      <div id="explanation-box" class="explanation-box hidden">
-        <span style="font-size: 18px;">ℹ️</span>
-        <div class="explanation-content">
-          <h4>EXPLANATION</h4>
-          <p id="explanation-text">Explanation content...</p>
+        <div id="explanation-box" class="explanation-box hidden">
+          <span style="font-size: 18px;">ℹ️</span>
+          <div class="explanation-content">
+            <h4>EXPLANATION</h4>
+            <div id="explanation-text" class="explanation-text-body">Explanation content...</div>
+          </div>
         </div>
       </div>
 
@@ -139,6 +149,9 @@
     </section>
 
   </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
 
   <!-- JavaScript Scripts -->
   <script src="js/questions.js"></script>

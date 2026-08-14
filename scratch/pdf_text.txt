@@ -1,0 +1,208 @@
+=== PAGE 1 ===
+GHANA COMMUNICATION TECHNOLOGY UNIVERSITY 
+FACULTY OF ENGINEERING 
+DEPARTMENT OF COMPUTER ENGINEERING 
+COURSE TITLE: INTERNET OF THINGS AND CLOUD COMPUTING 
+COURSE CODE: ENCE 356    COURSE LEVEL: BCE L300 
+TRIAL / REVISION QUESTIONS (PRACTICE) 
+For revision only — not an examination paper. This package deliberately spans the full 12-week syllabus, 
+including topics not sampled in the main paper (IPv6/6LoWPAN, HTTP/REST, WebSockets, AMQP, the 
+named cloud platforms, Lambda vs Kappa pipelines, total cost of ownership, and Week-12 security). 
+Attempt Section A in full, then any two questions in each of Sections B and C under timed conditions (2 
+hours). An answer key and outline solutions follow at the end. 
+SECTION A — MULTIPLE CHOICE (25 questions, 1 mark each) 
+Choose the single best answer. 
+1. The primary purpose of 6LoWPAN is to: 
+A. Encrypt IoT traffic end-to-end 
+B. Carry IPv6 packets efficiently over low-power IEEE 802.15.4 links 
+C. Provide cellular wide-area connectivity 
+D. Replace the MQTT broker 
+2. An IPv6 address is: 
+A. 32 bits 
+B. 48 bits 
+C. 64 bits 
+D. 128 bits 
+3. Which HTTP method is safe and used to retrieve a resource in REST? 
+A. GET 
+B. POST 
+C. PATCH 
+D. DELETE 
+4. In REST, “stateless” means: 
+A. The server stores each client’s session 
+B. Each request carries all information needed; the server keeps no client session state 
+C. Only GET is allowed 
+D. State is kept in server-side cookies 
+5. Compared with HTTP polling, WebSockets provide: 
+A. A stateless request per message 
+B. A persistent, full-duplex connection over a single TCP socket 
+C. UDP multicast 
+D. Guaranteed exactly-once delivery 
+6. AMQP differs from MQTT mainly in that AMQP: 
+A. Is a minimal, lightweight pub/sub 
+B. Provides queues, exchanges and richer routing/reliability at higher overhead 
+C. Runs only over UDP 
+D. Cannot be brokered 
+7. Google Cloud Pub/Sub is best described as: 
+A. A relational database 
+B. A managed asynchronous messaging (pub/sub) service 
+C. A container registry 
+D. A certificate authority 
+=== PAGE 2 ===
+8. AWS IoT Core’s stored, addressable device state is called the: 
+A. Device Twin 
+B. Device Shadow 
+C. Event Hub 
+D. Pub/Sub topic 
+9. Azure IoT Hub primarily provides: 
+A. Only cloud storage 
+B. Bi-directional device-to-cloud and cloud-to-device messaging at scale 
+C. GPU training clusters 
+D. A content-delivery network 
+10. The Lambda architecture is characterised by: 
+A. A single streaming layer only 
+B. Separate batch and speed layers combined at a serving layer 
+C. No storage 
+D. Only batch processing 
+11. The Kappa architecture: 
+A. Adds a third batch layer 
+B. Removes the batch layer and treats all data as a stream reprocessed from a log 
+C. Is only for image data 
+D. Requires no message log 
+12. Total cost of ownership (TCO) for an IoT deployment includes: 
+A. Only the device purchase price 
+B. Devices plus connectivity, power, maintenance and cloud costs over the lifecycle 
+C. Only cloud fees 
+D. Only installation labour 
+13. The Zero Trust principle is best summarised as: 
+A. Trust everything inside the firewall 
+B. Never trust, always verify — authenticate/authorise every request regardless of network 
+location 
+C. Trust a device after its first connection 
+D. Disable authentication for speed 
+14. Mutual TLS (mTLS) means: 
+A. Only the server is authenticated 
+B. Both client and server authenticate each other using X.509 certificates 
+C. No certificates are used 
+D. Traffic is signed but unencrypted 
+15. Revoking a compromised X.509 certificate before expiry is handled via: 
+A. DHCP 
+B. A Certificate Revocation List (CRL) or OCSP 
+C. NTP 
+D. MQTT retained messages 
+16. A typical streaming-analytics use in IoT is: 
+A. A monthly payroll batch 
+B. Real-time anomaly detection on live sensor telemetry 
+C. Static website hosting 
+D. Firmware compilation 
+17. A key benefit of edge analytics is: 
+A. It always requires the cloud 
+B. It reduces bandwidth and latency by processing data near the source 
+C. It removes the need for sensors 
+D. It increases raw-data upload 
+=== PAGE 3 ===
+18. The LoRaWAN device class with continuously open receive windows (lowest downlink latency, 
+highest power) is: 
+A. Class A 
+B. Class B 
+C. Class C 
+D. Class D 
+19. In LoRaWAN, the key that secures the application payload end-to-end is the: 
+A. NwkSKey 
+B. AppSKey 
+C. DevEUI 
+D. JoinEUI 
+20. CoAP mirrors REST; its method to retrieve a resource is: 
+A. FETCH 
+B. GET 
+C. PULL 
+D. READ 
+21. Which cloud service model gives the customer the most control over the operating system? 
+A. SaaS 
+B. PaaS 
+C. IaaS 
+D. Managed SaaS 
+22. A digital twin is: 
+A. A firmware backup 
+B. A live virtual representation of a physical asset kept in sync by telemetry 
+C. A duplicate SIM card 
+D. A second gateway 
+23. Which sensor family measures particulate matter for air quality? 
+A. PMS5003 
+B. DS18B20 
+C. MPU-6050 
+D. HC-SR04 
+24. NB-IoT operates over: 
+A. Unlicensed 2.4 GHz Wi-Fi 
+B. Licensed LTE/cellular spectrum 
+C. Bluetooth 
+D. Wired Ethernet 
+25. The main advantage of a publish/subscribe broker for IoT is: 
+A. It couples producers and consumers tightly 
+B. It decouples producers from consumers and scales message fan-out 
+C. It requires a static IP per sensor 
+D. It removes the need for security 
+SECTION B — WRITTEN / ESSAY (answer any TWO; 10 marks each) 
+1. (a) Explain what 6LoWPAN is and why IPv6 must be adapted to run over IEEE 802.15.4 links, referring 
+to header compression and fragmentation. [5]  (b) Contrast IPv6/6LoWPAN addressing with a LoRaWAN 
+DevEUI/DevAddr scheme. [5] 
+2. Compare MQTT, HTTP/REST and AMQP as IoT application-layer protocols in terms of communication 
+pattern, transport, overhead and a suitable use case for each. [10] 
+3. (a) Describe the Lambda and Kappa data-pipeline architectures and the role of each layer. [6]  (b) State 
+one IoT scenario better suited to each, with justification. [4] 
+=== PAGE 4 ===
+4. (a) Explain Zero Trust, mutual TLS (mTLS) and the X.509 certificate lifecycle (issue, deploy, rotate, 
+revoke) for an IoT fleet. [7]  (b) Give one advantage and one operational challenge of certificate-based 
+device identity at scale. [3] 
+SECTION C — DESIGN / APPLIED (answer any TWO; 10 marks each) 
+1. Poultry Farm, Techiman. A broiler farm needs to monitor ammonia (NH3), temperature and humidity in 
+four sheds, sampling every 5 minutes; nodes are mains-powered.  (a) Select a sensor for each quantity and 
+state its output type and interface. [3]  (b) Choose a wireless technology and justify it via range, node count 
+and data volume. [3]  (c) Map the design to the five-layer IoT architecture, naming a component per layer. 
+[2]  (d) If each node sends a 40-byte message every 5 minutes, calculate the daily uplink data per node in 
+kilobytes. [2] 
+2. Water-Quality Monitoring, Volta Lake. Twelve landing sites must report pH, turbidity and dissolved 
+oxygen hourly to a national dashboard; sites are remote and solar-powered.  (a) Select sensors and justify 
+the connectivity choice (e.g., NB-IoT vs LoRaWAN) for remote, low-power, low-volume telemetry. [3]  
+(b) Choose a managed cloud ingestion service (AWS IoT Core, Azure IoT Hub or GCP Pub/Sub) and 
+justify it. [3]  (c) Decide edge vs cloud for an out-of-range alert and give one advantage and one limitation. 
+[2]  (d) Identify two total-cost-of-ownership factors beyond hardware for this deployment. [2] 
+3. Secure Campus Smart-Metering, GCTU. Design a secure ingestion pipeline for 300 smart electricity 
+meters reporting every minute.  (a) Specify an end-to-end security design using mTLS and X.509 device 
+certificates, including how a compromised meter is revoked. [4]  (b) Choose Lambda or Kappa for the 
+analytics (real-time overload alerts plus monthly billing) and justify. [3]  (c) Name one Zero Trust control 
+and one data-integrity measure you would enforce. [3] 
+ANSWER KEY & OUTLINE SOLUTIONS 
+Section A. 
+1-B    2-D    3-A    4-B    5-B    6-B    7-B    8-B    9-B    10-B    11-B    12-B    13-B    14-B    15-B    16-B    
+17-B    18-C    19-B    20-B    21-C    22-B    23-A    24-B    25-B 
+Section B — outline points. 
+● B1: 6LoWPAN is an adaptation layer letting IPv6 run over constrained 802.15.4 radios; it 
+compresses the 40-byte IPv6 header and fragments/reassembles packets to fit the ~127-byte frame. 
+Contrast: 6LoWPAN uses (compressed) 128-bit IPv6 addresses; LoRaWAN uses a 64-bit DevEUI 
+identity and a shorter DevAddr assigned per network. 
+● B2: MQTT = lightweight brokered pub/sub over TCP, minimal overhead, telemetry; HTTP/REST 
+= request/response over TCP, stateless, firmware/config and web integration; AMQP = brokered 
+queues/exchanges with richer routing and reliability at higher overhead, enterprise messaging. 
+● B3: Lambda = parallel batch (accurate, historical) + speed (low-latency) layers merged at serving; 
+Kappa = one stream layer reprocessed from an immutable log. Kappa suits pure real-time 
+telemetry; Lambda suits mixed real-time alerts plus heavy historical/batch reprocessing. 
+● B4: Zero Trust = authenticate/authorise every request, no implicit network trust; mTLS = client and 
+server each present X.509 certs; lifecycle = CA issues, cert provisioned to device, rotated before 
+expiry, revoked via CRL/OCSP. Advantage: strong per-device identity; challenge: CA/PKI 
+operations, rotation and revocation at scale. 
+Section C — outline points. 
+● C1: NH3 = MQ-137/electrochemical (analogue/digital); temp+humidity = SHT31 (digital, 
+I²C). Wi-Fi or wired suits four mains-powered sheds; LoRaWAN if spread out. Layers: 
+node→gateway→cloud ingestion→analytics→dashboard. (d) 40 B × (1440/5 = 288 msgs/day) = 
+11,520 B ≈ 11.25 KB/day per node. 
+● C2: pH, turbidity, optical DO probes; NB-IoT preferred for remote, licensed-spectrum coverage 
+with tiny hourly payloads and low power (LoRaWAN acceptable with gateways). Managed 
+ingestion e.g. AWS IoT Core/Azure IoT Hub for device identity + rules. Edge alert = resilient 
+offline but harder to update; cloud alert = central but needs connectivity. TCO: connectivity 
+subscriptions, solar/battery maintenance, cloud message/storage fees, site visits. 
+● C3: Each meter holds a unique X.509 cert; mTLS to the broker/IoT Core; revoke a 
+compromised meter via CRL/OCSP and rotate keys. Lambda fits (speed layer → real-time 
+=== PAGE 5 ===
+overload alerts; batch layer → accurate monthly billing). Zero Trust: per-device auth + least-
+privilege topic ACLs; integrity: signed/immutable message log or TLS + payload signing. 
+END OF TRIAL / REVISION PACKAGE 

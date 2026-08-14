@@ -252,13 +252,14 @@ class QuizScreen(ft.Container):
                         ft.Column(
                             controls=[
                                 ft.Text("EXPLANATION", size=10, weight=ft.FontWeight.BOLD, color=theme.accent),
-                                ft.Text(question.explanation, size=13, color=theme.text_primary)
+                                self._build_markdown_explanation(question.explanation, theme)
                             ],
-                            spacing=2,
+                            spacing=4,
                             expand=True
                         )
                     ],
-                    spacing=10
+                    spacing=10,
+                    alignment=ft.CrossAxisAlignment.START
                 ),
                 padding=14,
                 bgcolor=theme.surface_variant,
@@ -329,21 +330,30 @@ class QuizScreen(ft.Container):
             ]
         )
 
+        main_body = ft.Column(
+            controls=[
+                question_card,
+                ft.Column(controls=option_cards, spacing=10),
+                explanation_box
+            ],
+            scroll=ft.ScrollMode.AUTO,
+            spacing=14,
+            expand=True
+        )
+
         self.content = ft.Column(
             controls=[
                 header,
                 ft.Container(height=4),
                 progress_bar,
                 ft.Container(height=8),
-                question_card,
-                ft.Column(controls=option_cards, spacing=10),
-                explanation_box,
+                main_body,
                 ft.Container(height=4),
                 shortcut_hints,
                 footer_buttons
             ],
-            scroll=ft.ScrollMode.AUTO,
-            spacing=14
+            spacing=10,
+            expand=True
         )
 
     def _select_option(self, option_index: int):
@@ -447,3 +457,76 @@ class QuizScreen(ft.Container):
 
         elif key_clean == "BACKSPACE":
             self._handle_previous()
+
+    def _build_markdown_explanation(self, text: str, theme: ThemeConfig) -> ft.Control:
+        if not text:
+            return ft.Container()
+        lines = text.split("\n")
+        controls = []
+        table_rows_raw = []
+        in_table = False
+
+        def flush_table():
+            nonlocal table_rows_raw, in_table
+            if not table_rows_raw:
+                return
+            header_cells = [c for c in table_rows_raw if c["type"] == "header"]
+            data_cells = [c for c in table_rows_raw if c["type"] == "data"]
+            if header_cells:
+                cols = [
+                    ft.DataColumn(ft.Text(cell, weight=ft.FontWeight.BOLD, size=10, color=theme.text_primary))
+                    for cell in header_cells[0]["cells"]
+                ]
+                rows = [
+                    ft.DataRow(cells=[
+                        ft.DataCell(ft.Text(cell, size=10, color=theme.text_secondary))
+                        for cell in row["cells"]
+                    ])
+                    for row in data_cells
+                ]
+                controls.append(
+                    ft.Container(
+                        content=ft.DataTable(
+                            columns=cols,
+                            rows=rows,
+                            border=ft.Border.all(1, theme.border_color),
+                            horizontal_margin=4,
+                            column_spacing=6,
+                            heading_row_height=26,
+                            data_row_min_height=22
+                        ),
+                        border_radius=6,
+                        margin=ft.Margin.symmetric(vertical=4)
+                    )
+                )
+            table_rows_raw = []
+            in_table = False
+
+        for line in lines:
+            trimmed = line.strip()
+            if trimmed.startswith("|") and trimmed.endswith("|"):
+                if "---" in trimmed:
+                    continue
+                cells = [c.strip() for c in trimmed.split("|")[1:-1]]
+                if not in_table:
+                    in_table = True
+                    table_rows_raw = []
+                    table_rows_raw.append({"type": "header", "cells": cells})
+                else:
+                    table_rows_raw.append({"type": "data", "cells": cells})
+            else:
+                if in_table:
+                    flush_table()
+
+                if trimmed.startswith("### "):
+                    controls.append(ft.Text(trimmed.replace("### ", ""), size=13, weight=ft.FontWeight.BOLD, color=theme.accent))
+                elif trimmed.startswith("• "):
+                    controls.append(ft.Text(f"• {trimmed.replace('• ', '')}", size=12, color=theme.text_primary))
+                elif trimmed != "":
+                    clean_txt = trimmed.replace("**", "")
+                    controls.append(ft.Text(clean_txt, size=12, color=theme.text_primary))
+
+        if in_table:
+            flush_table()
+
+        return ft.Column(controls=controls, spacing=4)

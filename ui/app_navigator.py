@@ -39,7 +39,7 @@ class AppNavigator:
         self.apply_page_theme(self.theme_manager.current_theme)
         self.page.update()
 
-    def start_quiz(self, course_key: str, course_name: str):
+    def start_quiz(self, course_key: str, course_name: str, timer_enabled: bool = True):
         questions = load_questions_for_course(course_key)
         if not questions:
             print(f"No questions loaded for {course_key}")
@@ -48,7 +48,8 @@ class AppNavigator:
         self.active_session = QuizSession(
             course_name=course_name,
             course_key=course_key,
-            questions=questions
+            questions=questions,
+            timer_enabled=timer_enabled
         )
         
         self.current_screen_name = "quiz"

@@ -1,0 +1,78 @@
+{
+  "course": "IoT Subjective & Applied Design Exam (ENCE 356)",
+  "course_code": "ENCE 356",
+  "institution": "Ghana Communication Technology University",
+  "description": "Official ENCE 356 Section B (Essay) & Section C (Applied Design) Exam Outline Solutions",
+  "questions": [
+    {
+      "id": 1,
+      "text": "1. (a) Explain what 6LoWPAN is and why IPv6 must be adapted to run over IEEE 802.15.4 links, referring to header compression and fragmentation. [5]\n(b) Contrast IPv6/6LoWPAN addressing with a LoRaWAN DevEUI/DevAddr scheme. [5]",
+      "options": [
+        "View Model Solution"
+      ],
+      "answer_index": 0,
+      "explanation": "### 1(a) 6LoWPAN Concept and Adaptation\n6LoWPAN stands for IPv6 over Low-Power Wireless Personal Area Networks. It is an adaptation layer that operates between the Data Link layer and Network layer to allow standard IPv6 packets to be transmitted over constrained IEEE 802.15.4 radio links.\n\nAdaptation is necessary because a standard IPv6 header requires 40 bytes, whereas an IEEE 802.15.4 frame has a maximum physical payload of only 127 bytes. Without adaptation, protocol headers would consume over 30% of the available network bandwidth.\n\nTo solve this issue, 6LoWPAN uses two key mechanisms:\n• **Header Compression**: It compresses the 40-byte IPv6 header down to 2–7 bytes by omitting redundant fields that can be inferred from the MAC layer.\n• **Fragmentation and Reassembly**: It splits larger IPv6 datagrams into small radio frames at the sender and reassembles them at the receiving node.\n\n### 1(b) Addressing Distinction Table\n\n| Feature | 6LoWPAN Addressing | LoRaWAN Addressing |\n| :--- | :--- | :--- |\n| **Address Format** | Standard 128-bit IPv6 address derived from MAC addresses | 64-bit hardware DevEUI and dynamic 32-bit DevAddr |\n| **Routing Mechanism** | Global end-to-end IP routing across standard networks | MAC-layer routing between node, gateway, and network server |\n| **Identity Scope** | Globally unique IP address for direct device reachability | DevEUI provides global hardware identity; DevAddr routes locally |",
+      "category": "Section B: Essay"
+    },
+    {
+      "id": 2,
+      "text": "2. Compare MQTT, HTTP/REST and AMQP as IoT application-layer protocols in terms of communication pattern, transport, overhead and a suitable use case for each. [10]",
+      "options": [
+        "View Model Solution"
+      ],
+      "answer_index": 0,
+      "explanation": "### Protocol Comparison Overview\nMQTT, HTTP/REST, and AMQP are three fundamental application-layer protocols used in IoT systems. Each protocol serves distinct communication requirements depending on bandwidth, power constraints, and message routing requirements.\n\n### Protocol Distinctions Table\n\n| Protocol | Communication Pattern | Transport Layer | Header Overhead | Suitable Primary Use Case |\n| :--- | :--- | :--- | :--- | :--- |\n| **MQTT** | Publish / Subscribe via central broker | TCP / IP (TLS optional) | Ultra-Low (2-byte fixed header) | Battery-powered sensor telemetry in remote areas |\n| **HTTP/REST** | Request / Response (Client / Server) | TCP / IP (TLS mandatory) | High (ASCII headers, 200+ bytes) | Web dashboards, REST APIs, and firmware downloads |\n| **AMQP** | Brokered Queues and Message Exchanges | TCP / IP | Moderate to High (Binary framing) | Enterprise server-to-server transaction routing |",
+      "category": "Section B: Essay"
+    },
+    {
+      "id": 3,
+      "text": "3. (a) Describe the Lambda and Kappa data-pipeline architectures and the role of each layer. [6]\n(b) State one IoT scenario better suited to each, with justification. [4]",
+      "options": [
+        "View Model Solution"
+      ],
+      "answer_index": 0,
+      "explanation": "### Data Pipeline Architecture Overview\nData pipeline architectures define how incoming sensor streams are processed, stored, and analyzed in the cloud.\n\nThe **Lambda Architecture** uses a dual-path design consisting of three layers:\n• **Speed Layer**: Processes live streaming data with low latency to provide real-time updates and alerts.\n• **Batch Layer**: Stores the raw immutable dataset and periodically pre-computes historical views with high accuracy.\n• **Serving Layer**: Merges query results from both the speed layer and batch layer to return complete answers.\n\nThe **Kappa Architecture** simplifies this pipeline by eliminating the separate batch layer. It treats all data as a single continuous stream reprocessed directly from an append-only event log (such as Apache Kafka).\n\n### Architecture Distinctions Table\n\n| Architecture | Processing Model | Maintenance Complexity | Ideal IoT Use Case |\n| :--- | :--- | :--- | :--- |\n| **Lambda Architecture** | Dual-path: Real-time streaming speed layer + Historical batch layer | Higher complexity (maintains two distinct processing codebases) | **Smart Grid Electric Metering** (Requires instant overload alerts plus monthly billing reconciliation) |\n| **Kappa Architecture** | Single-path: Continuous stream reprocessing from an immutable log | Lower complexity (uses a single unified streaming codebase) | **Vehicle Telemetry** (Requires pure real-time traffic flow monitoring and anomaly detection) |",
+      "category": "Section B: Essay"
+    },
+    {
+      "id": 4,
+      "text": "4. (a) Explain Zero Trust, mutual TLS (mTLS) and the X.509 certificate lifecycle (issue, deploy, rotate, revoke) for an IoT fleet. [7]\n(b) Give one advantage and one operational challenge of certificate-based device identity at scale. [3]",
+      "options": [
+        "View Model Solution"
+      ],
+      "answer_index": 0,
+      "explanation": "### Security Concepts Summary\n• **Zero Trust Principle**: Zero Trust is a security paradigm based on the principle of 'Never trust, always verify.' It requires authenticating and authorizing every connection request regardless of network boundaries.\n• **Mutual TLS (mTLS)**: Mutual TLS is a cryptographic protocol where both the IoT device and the cloud server present X.509 digital certificates to authenticate each other bi-directionally over TLS.\n\n### X.509 Certificate Lifecycle Stages\n\n| Stage | Process Description in Plain Language |\n| :--- | :--- |\n| **1. Issue** | A trusted Certificate Authority signs an X.509 digital certificate containing the device's public key and identity. |\n| **2. Deploy** | The certificate and private key are securely provisioned into the device's hardware Secure Element during manufacturing. |\n| **3. Rotate** | Certificates are renewed and updated automatically before their expiration date to maintain secure communication. |\n| **4. Revoke** | Compromised or decommissioned certificates are immediately invalidated using a Certificate Revocation List (CRL) or OCSP. |\n\n### Advantages and Operational Challenges\n• **Primary Advantage**: Cryptographically strong hardware-backed device identity prevents credential theft and device impersonation.\n• **Operational Challenge**: Managing Certificate Authority operations, automated rotation, and revocation lists across thousands of distributed remote nodes is operationally complex.",
+      "category": "Section B: Essay"
+    },
+    {
+      "id": 5,
+      "text": "1. Poultry Farm, Techiman. A broiler farm needs to monitor ammonia (NH3), temperature and humidity in four sheds, sampling every 5 minutes; nodes are mains-powered.\n(a) Select a sensor for each quantity and state its output type and interface. [3]\n(b) Choose a wireless technology and justify it via range, node count and data volume. [3]\n(c) Map the design to the five-layer IoT architecture, naming a component per layer. [2]\n(d) If each node sends a 40-byte message every 5 minutes, calculate the daily uplink data per node in kilobytes. [2]",
+      "options": [
+        "View Model Solution"
+      ],
+      "answer_index": 0,
+      "explanation": "### Poultry Farm Applied Design Solution\n\n### (a) Sensor Selection Table\n| Monitored Quantity | Selected Sensor Model | Output Signal & Interface Type |\n| :--- | :--- | :--- |\n| **Ammonia ($NH_3$)** | MQ-137 Gas Sensor | Analog voltage signal requiring an ADC interface |\n| **Temperature and Humidity** | SHT31 / DHT22 Sensor | Digital signal output using an $I^2C$ or single-wire interface |\n\n### (b) Wireless Technology Selection and Justification\nWi-Fi (IEEE 802.11) is the recommended wireless technology for this deployment.\n• **Power & Range**: Since the sensor nodes are mains-powered, battery life is not a constraint. The four sheds fall within a standard 100-meter Wi-Fi coverage area.\n• **Node Count & Volume**: The low node count and small payload size are easily handled by a standard commercial Wi-Fi access point.\n\n### (c) Five-Layer IoT Architecture Mapping\n1. **Perception Layer**: MQ-137 ammonia sensors and SHT31 temperature/humidity sensors.\n2. **Network Layer**: Local Wi-Fi router and gateway access point.\n3. **Service Layer**: An MQTT message broker managing telemetry data streams.\n4. **Application Layer**: A mobile and web dashboard displaying environmental conditions in real time.\n5. **Business Layer**: Automated control logic that activates ventilation fans when ammonia levels exceed safety thresholds.\n\n### (d) Daily Uplink Data Volume Calculation\n• **Sampling Frequency**: Sampling occurs every 5 minutes, yielding 12 messages per hour ($60 / 5 = 12$).\n• **Daily Messages**: Over 24 hours, a single node transmits 288 messages ($12 \\times 24 = 288$).\n• **Total Daily Volume**: Multiplying 288 messages by 40 bytes gives **11,520 bytes**, which equals **11.52 KB per day per node** (or 11.25 KiB in binary kilobytes).",
+      "category": "Section C: Applied Design"
+    },
+    {
+      "id": 6,
+      "text": "2. Water-Quality Monitoring, Volta Lake. Twelve landing sites must report pH, turbidity and dissolved oxygen hourly to a national dashboard; sites are remote and solar-powered.\n(a) Select sensors and justify the connectivity choice (e.g., NB-IoT vs LoRaWAN) for remote, low-power, low-volume telemetry. [3]\n(b) Choose a managed cloud ingestion service (AWS IoT Core, Azure IoT Hub or GCP Pub/Sub) and justify it. [3]\n(c) Decide edge vs cloud for an out-of-range alert and give one advantage and one limitation. [2]\n(d) Identify two total-cost-of-ownership factors beyond hardware for this deployment. [2]",
+      "options": [
+        "View Model Solution"
+      ],
+      "answer_index": 0,
+      "explanation": "### Volta Lake Applied Design Solution\n\n### (a) Sensor Selection and Connectivity Choice\n• **Sensors**: Glass electrode pH probes, optical turbidity sensors, and galvanic dissolved oxygen probes are selected for water quality measurements.\n• **Connectivity Selection**: **LoRaWAN** is chosen over cellular NB-IoT because Volta Lake landing sites are remote off-grid locations where cellular coverage may be unreliable. LoRaWAN provides up to 15 kilometers of coverage over open water, consumes minimal solar power, and incurs zero recurring cellular SIM data charges.\n\n### (b) Cloud Ingestion Service\n**AWS IoT Core** (or Azure IoT Hub) is selected for cloud ingestion. It provides native MQTT broker scaling, strong per-device X.509 certificate authentication, and Device Shadow state tracking to maintain the last known status of remote nodes.\n\n### (c) Edge vs Cloud Alerting Decision\n**Edge Alerting** is selected for out-of-range water quality warnings.\n• **Advantage**: Edge processing triggers instant local visual and audible alarms with zero network latency, operating reliably even if cloud connectivity fails.\n• **Limitation**: Local edge alerts cannot notify central authorities remotely if the landing site is unstaffed and offline.\n\n### (d) Total Cost of Ownership (TCO) Factors Table\n\n| TCO Category | Description of Lifecycle Expenses |\n| :--- | :--- |\n| **System Maintenance** | Costs associated with solar panel cleaning, battery replacements, and periodic sensor recalibration. |\n| **Operational Expenses** | Expenses for field technician boat travel to remote sites and cloud messaging/storage fees. |",
+      "category": "Section C: Applied Design"
+    },
+    {
+      "id": 7,
+      "text": "3. Secure Campus Smart-Metering, GCTU. Design a secure ingestion pipeline for 300 smart electricity meters reporting every minute.\n(a) Specify an end-to-end security design using mTLS and X.509 device certificates, including how a compromised meter is revoked. [4]\n(b) Choose Lambda or Kappa for the analytics (real-time overload alerts plus monthly billing) and justify. [3]\n(c) Name one Zero Trust control and one data-integrity measure you would enforce. [3]",
+      "options": [
+        "View Model Solution"
+      ],
+      "answer_index": 0,
+      "explanation": "### Smart Metering Design and Security Solution\n\n### (a) End-to-End Security Architecture\nEach of the 300 smart meters is provisioned during manufacturing with a unique X.509 digital certificate signed by a private Certificate Authority. Meters establish mutual TLS (mTLS) encrypted connections to the cloud ingestion endpoint on port 8883. If a meter is compromised, its certificate serial number is added to the Certificate Revocation List (CRL) or revoked via OCSP, instantly preventing it from publishing data.\n\n### (b) Analytics Architecture Choice\nThe **Lambda Architecture** is selected. The real-time **Speed Layer** processes 1-minute telemetry streams to issue instant grid overload and outage alerts, while the immutable **Batch Layer** stores raw meter readings to calculate accurate monthly billing statements.\n\n### (c) Security Controls Summary Table\n\n| Security Control | Technical Implementation Description |\n| :--- | :--- |\n| **Zero Trust Control** | Enforce per-device mTLS authentication paired with strict least-privilege IAM topic authorization policies. |\n| **Data Integrity Measure** | Implement SHA-256 HMAC payload signatures and TLS AES-256-GCM authenticated encryption. |",
+      "category": "Section C: Applied Design"
+    }
+  ]
+}

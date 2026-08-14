@@ -3,10 +3,11 @@ import time
 from .question import Question
 
 class QuizSession:
-    def __init__(self, course_name: str, course_key: str, questions: List[Question]):
+    def __init__(self, course_name: str, course_key: str, questions: List[Question], timer_enabled: bool = True):
         self.course_name: str = course_name
         self.course_key: str = course_key
         self.questions: List[Question] = questions
+        self.timer_enabled: bool = timer_enabled
         self.current_index: int = 0
         self.user_answers: Dict[int, int] = {}  # index -> chosen option index
         self.revealed_questions: Dict[int, bool] = {}  # index -> is revealed
@@ -77,6 +78,8 @@ class QuizSession:
         return max(0, int(end - self.start_time))
 
     def get_formatted_time(self) -> str:
+        if not self.timer_enabled:
+            return "Timer Disabled"
         total_seconds = self.get_elapsed_seconds()
         hrs = total_seconds // 3600
         mins = (total_seconds % 3600) // 60
