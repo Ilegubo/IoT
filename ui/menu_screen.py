@@ -254,8 +254,10 @@ class MenuScreen(ft.Container):
     def _select_course(self, key: str):
         self.selected_course_key = key
         self._refresh_course_cards(self.theme_manager.current_theme)
-        if self.page:
+        try:
             self.update()
+        except Exception:
+            pass
 
     def _handle_timer_toggle(self, e):
         self.timer_enabled = e.control.value
@@ -291,12 +293,12 @@ class MenuScreen(ft.Container):
         key_clean = key_name.upper().strip()
         if key_clean in ["ENTER", "SPACE", "NUMPAD ENTER"]:
             self._handle_start(None)
-        elif key_clean in ["ARROWDOWN", "ARROW DOWN", "DOWN"]:
+        elif key_clean in ["ARROWDOWN", "ARROW DOWN", "DOWN", "ARROWRIGHT", "ARROW RIGHT", "RIGHT"]:
             keys = [c["key"] for c in COURSES]
             idx = keys.index(self.selected_course_key)
             new_idx = (idx + 1) % len(keys)
             self._select_course(keys[new_idx])
-        elif key_clean in ["ARROWUP", "ARROW UP", "UP"]:
+        elif key_clean in ["ARROWUP", "ARROW UP", "UP", "ARROWLEFT", "ARROW LEFT", "LEFT"]:
             keys = [c["key"] for c in COURSES]
             idx = keys.index(self.selected_course_key)
             new_idx = (idx - 1) % len(keys)

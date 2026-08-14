@@ -323,7 +323,7 @@ class QuizScreen(ft.Container):
             alignment=ft.MainAxisAlignment.CENTER,
             controls=[
                 ft.Text(
-                    "Shortcuts: [A-D / 1-4] Select  |  [Space/Enter] Next  |  [Backspace] Previous",
+                    "Shortcuts: [A-D / 1-4] Select  |  [← / →] Prev / Next  |  [R] Reveal  |  [Space/Enter] Submit",
                     size=11,
                     color=theme.text_secondary
                 )
@@ -448,6 +448,15 @@ class QuizScreen(ft.Container):
                 self.update()
             except Exception:
                 pass
+
+        elif key_clean in ["ARROWRIGHT", "ARROW RIGHT", "RIGHT"]:
+            self._handle_next()
+
+        elif key_clean in ["ARROWLEFT", "ARROW LEFT", "LEFT"]:
+            self._handle_previous()
+
+        elif key_clean == "R":
+            self._handle_reveal()
 
         elif key_clean in ["SPACE", "ENTER", "NUMPAD ENTER"]:
             if not self.session.is_current_answered() and self.highlighted_option_index is not None:

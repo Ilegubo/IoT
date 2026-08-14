@@ -580,7 +580,19 @@ class QuizApp {
 
     // Active Screen Routing
     if (!this.menuScreen.classList.contains("hidden")) {
-      if (key === "ENTER" || key === " ") {
+      const courseKeys = ["iot", "iot_subjective", "ml", "dsp", "routing"];
+      let currentIdx = courseKeys.indexOf(this.selectedCourseKey);
+      if (currentIdx === -1) currentIdx = 0;
+
+      if (key === "ARROWDOWN" || key === "ARROWRIGHT" || key === "RIGHT") {
+        e.preventDefault();
+        const nextIdx = (currentIdx + 1) % courseKeys.length;
+        this.selectCourse(courseKeys[nextIdx]);
+      } else if (key === "ARROWUP" || key === "ARROWLEFT" || key === "LEFT") {
+        e.preventDefault();
+        const prevIdx = (currentIdx - 1 + courseKeys.length) % courseKeys.length;
+        this.selectCourse(courseKeys[prevIdx]);
+      } else if (key === "ENTER" || key === " ") {
         e.preventDefault();
         this.startQuiz();
       }
@@ -606,6 +618,15 @@ class QuizApp {
         const numOpts = q.options.length;
         this.highlightedOptionIndex = (this.highlightedOptionIndex === null) ? numOpts - 1 : (this.highlightedOptionIndex - 1 + numOpts) % numOpts;
         this.renderQuiz();
+      } else if (key === "ARROWRIGHT" || key === "RIGHT") {
+        e.preventDefault();
+        this.nextQuestion();
+      } else if (key === "ARROWLEFT" || key === "LEFT") {
+        e.preventDefault();
+        this.previousQuestion();
+      } else if (key === "R") {
+        e.preventDefault();
+        this.revealCurrentAnswer();
       } else if (key === "ENTER" || key === " ") {
         e.preventDefault();
         if (this.userAnswers[this.currentIndex] === undefined && this.highlightedOptionIndex !== null) {
