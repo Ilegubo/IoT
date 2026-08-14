@@ -8,6 +8,11 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="dark">
+  <div class="glass-bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
   <div class="app-container">
 
@@ -111,7 +116,13 @@
         <!-- Rendered dynamically by JavaScript -->
       </div>
 
-      <h2 class="section-title">Review Answers</h2>
+      <div class="review-header-bar">
+        <h2 class="section-title" style="margin: 0;">Review Answers</h2>
+        <div class="filter-btn-group">
+          <button id="filter-all-btn" class="btn-filter active">All Questions</button>
+          <button id="filter-correct-btn" class="btn-filter">✅ Correct Only Mode</button>
+        </div>
+      </div>
 
       <div id="review-list" class="review-list">
         <!-- Rendered dynamically by JavaScript -->

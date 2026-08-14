@@ -8,18 +8,26 @@ class ResultScreen(ft.Container):
         self,
         session: QuizSession,
         theme_manager: ThemeManager,
-        on_retake_quiz: Callable[[], None],
-        on_back_to_menu: Callable[[], None]
+        on_back_to_menu: Callable,
+        on_retake_quiz: Callable
     ):
         super().__init__()
         self.session = session
         self.theme_manager = theme_manager
-        self.on_retake_quiz = on_retake_quiz
         self.on_back_to_menu = on_back_to_menu
-        self.expand = True
-
+        self.on_retake_quiz = on_retake_quiz
+        self.show_correct_only: bool = False
         self.theme_manager.add_listener(self.apply_theme)
         self.build_ui()
+
+    def _toggle_filter(self, correct_only: bool):
+        if self.show_correct_only != correct_only:
+            self.show_correct_only = correct_only
+            self.build_ui()
+            try:
+                self.update()
+            except Exception:
+                pass
 
     def build_ui(self):
         theme = self.theme_manager.current_theme
@@ -74,13 +82,16 @@ class ResultScreen(ft.Container):
             border_radius=16
         )
 
-        # Question Breakdown List
+        # Review List Items
         review_items = []
-        labels = ["A", "B", "C", "D"]
 
         for idx, q in enumerate(self.session.questions):
             user_ans = self.session.get_user_answer(idx)
             is_correct = (user_ans == q.answer_index)
+
+            # Filter mode logic
+            if self.show_correct_only and not is_correct:
+                continue
 
             status_icon = ft.Icons.CHECK_CIRCLE_ROUNDED if is_correct else ft.Icons.CANCEL_ROUNDED
             status_color = theme.correct_border if is_correct else theme.incorrect_border
@@ -102,7 +113,7 @@ class ResultScreen(ft.Container):
                         ),
                         ft.Row(
                             controls=[
-                                ft.Text("Your Answer: ", size=12, weight=ft.FontWeight.W_600, color=theme.text_secondary),
+                                ft.Text("Answer: " if is_correct else "Your Answer: ", size=12, weight=ft.FontWeight.W_600, color=theme.text_secondary),
                                 ft.Text(user_str, size=12, color=status_color, weight=ft.FontWeight.W_500)
                             ]
                         ),
@@ -122,6 +133,33 @@ class ResultScreen(ft.Container):
                 border_radius=10
             )
             review_items.append(item)
+
+        # Filter mode buttons
+        filter_all_btn = ft.ElevatedButton(
+            content=ft.Text("All Questions", size=12, weight=ft.FontWeight.BOLD, color=theme.accent_text if not self.show_correct_only else theme.text_primary),
+            style=ft.ButtonStyle(
+                bgcolor=theme.accent if not self.show_correct_only else theme.surface_variant,
+                padding=ft.Padding.symmetric(horizontal=16, vertical=10)
+            ),
+            on_click=lambda _: self._toggle_filter(False)
+        )
+
+        filter_correct_btn = ft.ElevatedButton(
+            content=ft.Text("✅ Correct Only Mode", size=12, weight=ft.FontWeight.BOLD, color=theme.accent_text if self.show_correct_only else theme.text_primary),
+            style=ft.ButtonStyle(
+                bgcolor=theme.correct_border if self.show_correct_only else theme.surface_variant,
+                padding=ft.Padding.symmetric(horizontal=16, vertical=10)
+            ),
+            on_click=lambda _: self._toggle_filter(True)
+        )
+
+        filter_row = ft.Row(
+            alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+            controls=[
+                ft.Text("Review Mode:", size=14, weight=ft.FontWeight.BOLD, color=theme.text_primary),
+                ft.Row([filter_all_btn, filter_correct_btn], spacing=8)
+            ]
+        )
 
         # Action Buttons
         retake_btn = ft.ElevatedButton(
@@ -158,7 +196,8 @@ class ResultScreen(ft.Container):
             controls=[
                 ft.Text("QUIZ COMPLETED", size=12, weight=ft.FontWeight.BOLD, color=theme.accent),
                 score_card,
-                ft.Text("Review Answers", size=16, weight=ft.FontWeight.W_600, color=theme.text_primary),
+                ft.Container(height=4),
+                filter_row,
                 ft.Column(controls=review_items, spacing=10),
                 ft.Container(height=12),
                 action_row

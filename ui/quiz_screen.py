@@ -163,6 +163,10 @@ class QuizScreen(ft.Container):
         for i, option_text in enumerate(question.options):
             label_char = labels[i] if i < len(labels) else str(i + 1)
             
+            # Hide unselected incorrect options when answered/revealed to prevent layout shifts
+            if is_answered and (i != question.answer_index and i != user_choice):
+                continue
+
             # Determine styling based on selection state & correct answer
             bg = theme.option_bg
             border_color = theme.border_color
@@ -234,7 +238,7 @@ class QuizScreen(ft.Container):
                 bgcolor=bg,
                 border=ft.Border.all(border_width, border_color),
                 border_radius=12,
-                on_click=lambda e, opt_idx=i: self._select_option(opt_idx)
+                on_click=lambda e, opt_idx=i: self._select_option(opt_idx) if not is_answered else None
             )
             option_cards.append(opt_card)
 

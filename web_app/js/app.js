@@ -6,6 +6,7 @@ class QuizApp {
     this.userAnswers = {}; // questionIndex -> chosen option index
     this.revealedQuestions = {}; // questionIndex -> is revealed
     this.highlightedOptionIndex = null;
+    this.showCorrectOnly = false;
     this.startTime = 0;
     this.timerInterval = null;
     this.elapsedSeconds = 0;
@@ -47,6 +48,8 @@ class QuizApp {
 
     // Result elements
     this.scoreSummaryCard = document.getElementById("score-summary-card");
+    this.filterAllBtn = document.getElementById("filter-all-btn");
+    this.filterCorrectBtn = document.getElementById("filter-correct-btn");
     this.reviewList = document.getElementById("review-list");
     this.retakeBtn = document.getElementById("retake-btn");
     this.resultMenuBtn = document.getElementById("result-menu-btn");
@@ -79,6 +82,21 @@ class QuizApp {
     if (this.nextBtn) {
       this.nextBtn.addEventListener("click", () => this.nextQuestion());
     }
+    // Result Filters
+    if (this.filterAllBtn) {
+      this.filterAllBtn.addEventListener("click", () => {
+        this.showCorrectOnly = false;
+        this.renderResults();
+      });
+    }
+    if (this.filterCorrectBtn) {
+      this.filterCorrectBtn.addEventListener("click", () => {
+        this.showCorrectOnly = true;
+        this.renderResults();
+      });
+    }
+
+    // Result Buttons
     if (this.retakeBtn) {
       this.retakeBtn.addEventListener("click", () => this.startQuiz());
     }
@@ -260,6 +278,11 @@ class QuizApp {
     this.optionsList.innerHTML = "";
 
     q.options.forEach((optText, i) => {
+      // Hide unselected incorrect options when answered/revealed to prevent layout shift
+      if (isAnswered && (i !== q.answer_index && i !== userChoice)) {
+        return;
+      }
+
       const labelChar = labels[i] || (i + 1);
       const optCard = document.createElement("div");
       optCard.className = "option-card";
@@ -284,7 +307,9 @@ class QuizApp {
         ` : ''}
       `;
 
-      optCard.addEventListener("click", () => this.selectOption(i));
+      optCard.addEventListener("click", () => {
+        if (!isAnswered) this.selectOption(i);
+      });
       this.optionsList.appendChild(optCard);
     });
 
@@ -373,10 +398,25 @@ class QuizApp {
       <div class="score-meta">Accuracy: ${accuracy.toFixed(1)}% | Time: ${this.formatElapsedTime(this.elapsedSeconds)}</div>
     `;
 
+    if (this.filterAllBtn && this.filterCorrectBtn) {
+      if (this.showCorrectOnly) {
+        this.filterAllBtn.classList.remove("active");
+        this.filterCorrectBtn.classList.add("active");
+      } else {
+        this.filterAllBtn.classList.add("active");
+        this.filterCorrectBtn.classList.remove("active");
+      }
+    }
+
     this.reviewList.innerHTML = "";
     this.currentQuestions.forEach((q, idx) => {
       const userAns = this.userAnswers[idx];
       const isCorrect = userAns === q.answer_index;
+
+      if (this.showCorrectOnly && !isCorrect) {
+        return;
+      }
+
       const userStr = (userAns !== undefined && q.options[userAns]) ? q.options[userAns] : "Not answered";
       const correctStr = q.options[q.answer_index];
 
@@ -388,7 +428,7 @@ class QuizApp {
           <span>Q${idx + 1}. ${q.text}</span>
         </div>
         <div class="review-answer ${isCorrect ? 'correct-ans' : 'wrong-ans'}">
-          <span class="label">Your Answer:</span> ${userStr}
+          <span class="label">${isCorrect ? 'Answer:' : 'Your Answer:'}</span> ${userStr}
         </div>
         ${!isCorrect ? `
           <div class="review-answer correct-ans">
