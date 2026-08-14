@@ -1,0 +1,71 @@
+{
+  "course": "Digital Signal Processing",
+  "description": "Signals, Systems, Fourier Transforms, and Filter Design",
+  "questions": [
+    {
+      "id": 1,
+      "text": "According to the Nyquist-Shannon sampling theorem, to prevent aliasing, the sampling frequency must be at least:",
+      "options": [
+        "Equal to the highest signal frequency component",
+        "Twice the highest signal frequency component (2 * f_max)",
+        "Half the highest signal frequency component",
+        "Ten times the highest signal frequency component"
+      ],
+      "answer_index": 1,
+      "explanation": "Sampling at f_s >= 2*f_max ensures spectral copies do not overlap, preserving complete signal information.",
+      "category": "Sampling Theory"
+    },
+    {
+      "id": 2,
+      "text": "Which filter type guarantees linear phase response with constant group delay?",
+      "options": [
+        "IIR (Infinite Impulse Response) Filter",
+        "FIR (Finite Impulse Response) Filter",
+        "Chebyshev Type I Filter",
+        "Elliptic Filter"
+      ],
+      "answer_index": 1,
+      "explanation": "Symmetric or anti-symmetric FIR filters achieve exact linear phase, preventing phase distortion.",
+      "category": "Filter Design"
+    },
+    {
+      "id": 3,
+      "text": "The Fast Fourier Transform (FFT) reduces the computational complexity of DFT from O(N^2) to:",
+      "options": [
+        "O(N)",
+        "O(N log N)",
+        "O(log N)",
+        "O(N^3)"
+      ],
+      "answer_index": 1,
+      "explanation": "The Cooley-Tukey FFT algorithm leverages butterfly symmetry to calculate DFT in O(N log N) operations.",
+      "category": "Transformations"
+    },
+    {
+      "id": 4,
+      "text": "In the Z-transform, a system is Linear Time-Invariant (LTI) and stable if all poles lie:",
+      "options": [
+        "On the imaginary axis",
+        "Strictly inside the unit circle (|z| < 1)",
+        "Outside the unit circle (|z| > 1)",
+        "At origin z = 0"
+      ],
+      "answer_index": 1,
+      "explanation": "Bounded-Input Bounded-Output (BIBO) stability requires the Region of Convergence to include the unit circle, meaning all system poles must be inside |z| < 1.",
+      "category": "System Analysis"
+    },
+    {
+      "id": 5,
+      "text": "What causes spectral leakage when applying Discrete Fourier Transform (DFT) to finite length signals?",
+      "options": [
+        "Thermal noise in analog front-end",
+        "Windowing non-integer number of signal cycles",
+        "Quantization error in ADC",
+        "Zero-padding the time domain signal"
+      ],
+      "answer_index": 1,
+      "explanation": "Truncating a signal using a rectangular window introduces side lobes in the frequency domain if signal period is not aligned.",
+      "category": "Spectral Analysis"
+    }
+  ]
+}

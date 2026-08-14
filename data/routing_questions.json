@@ -1,0 +1,71 @@
+{
+  "course": "Routing & Switching",
+  "description": "Network Architecture, IP Routing, VLANs, and Switching Protocols",
+  "questions": [
+    {
+      "id": 1,
+      "text": "Which interior gateway routing protocol (IGP) uses the Dijkstra Shortest Path First (SPF) algorithm?",
+      "options": [
+        "RIP (Routing Information Protocol)",
+        "EIGRP",
+        "OSPF (Open Shortest Path First)",
+        "BGP (Border Gateway Protocol)"
+      ],
+      "answer_index": 2,
+      "explanation": "OSPF is a link-state routing protocol that uses Dijkstra SPF algorithm to build loop-free shortest path trees.",
+      "category": "Routing Protocols"
+    },
+    {
+      "id": 2,
+      "text": "What is the primary function of Spanning Tree Protocol (STP, IEEE 802.1D)?",
+      "options": [
+        "Encrypt Ethernet frames between switches",
+        "Prevent Layer 2 switching loops in redundant topologies",
+        "Dynamically assign IP addresses to hosts",
+        "Compress VLAN trunking headers"
+      ],
+      "answer_index": 1,
+      "explanation": "STP blocks redundant paths to eliminate broadcast storms and MAC table instability caused by Layer 2 loops.",
+      "category": "Switching Protocols"
+    },
+    {
+      "id": 3,
+      "text": "In IPv4 CIDR notation, how many usable host addresses are available in a /28 subnet?",
+      "options": [
+        "14 usable hosts",
+        "16 usable hosts",
+        "30 usable hosts",
+        "62 usable hosts"
+      ],
+      "answer_index": 0,
+      "explanation": "A /28 subnet has 32 - 28 = 4 host bits (2^4 = 16 IPs). Subtracting 1 network IP and 1 broadcast IP yields 14 usable host IPs.",
+      "category": "IP Subnetting"
+    },
+    {
+      "id": 4,
+      "text": "Which administrative distance (AD) is assigned by default to directly connected interfaces on a router?",
+      "options": [
+        "0",
+        "1",
+        "90",
+        "110"
+      ],
+      "answer_index": 0,
+      "explanation": "Directly connected interfaces have the highest trustworthiness with an administrative distance of 0.",
+      "category": "IP Routing"
+    },
+    {
+      "id": 5,
+      "text": "Standard IEEE 802.1Q encapsulation adds how many bytes of VLAN tagging header to standard Ethernet frames?",
+      "options": [
+        "2 Bytes",
+        "4 Bytes",
+        "8 Bytes",
+        "12 Bytes"
+      ],
+      "answer_index": 1,
+      "explanation": "802.1Q trunking inserts a 4-byte VLAN tag into the Ethernet frame header (including TPID and TCI fields).",
+      "category": "VLAN Architecture"
+    }
+  ]
+}

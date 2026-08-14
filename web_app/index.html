@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive desktop and web quiz application for engineering courses featuring IoT, Machine Learning, Digital Signal Processing, and Routing & Switching.">
+  <title>Engineering Quiz Hub - Interactive Quiz App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark">
+
+  <div class="app-container">
+
+    <!-- ==================== MENU SCREEN ==================== -->
+    <section id="menu-screen" class="screen">
+      <header class="header-row">
+        <div class="header-title-group">
+          <span class="kicker">ENGINEERING QUIZ HUB</span>
+          <h1>Master Core Engineering Subjects</h1>
+        </div>
+        <div class="theme-selector-group">
+          <label for="theme-dropdown">Theme:</label>
+          <select id="theme-dropdown" class="theme-dropdown">
+            <option value="dark modern">Dark Modern</option>
+            <option value="solarized dark">Solarized Dark</option>
+            <option value="solarized light">Solarized Light</option>
+            <option value="cursor dark">Cursor Dark</option>
+            <option value="light modern">Light Modern</option>
+          </select>
+        </div>
+      </header>
+
+      <hr class="divider">
+
+      <h2 class="section-title">Select Course</h2>
+
+      <div id="course-cards-container" class="cards-grid">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <div style="display: flex; justify-content: center; margin-top: 10px;">
+        <button id="start-quiz-btn" class="btn-primary">
+          <span>▶</span> Start Quiz Now
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="quiz-screen" class="screen hidden">
+      <div class="quiz-header-bar">
+        <button id="back-to-menu-btn" class="btn-secondary">
+          <span>←</span> Menu
+        </button>
+        <div id="quiz-course-pill" class="course-pill">INTERNET OF THINGS</div>
+        <div class="quiz-stats-group">
+          <div class="stat-item">⏱️ <span id="timer-display">0s</span></div>
+          <div class="stat-item score">✔️ <span id="score-display">0/0</span></div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-info">
+          <span id="progress-text">Question 1 of 25</span>
+          <span id="progress-percent">4% Complete</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <article class="question-card">
+        <span id="question-category" class="category-tag">NETWORK PROTOCOLS</span>
+        <h2 id="question-text" class="question-text">Question text goes here...</h2>
+      </article>
+
+      <div id="options-list" class="options-list">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <div id="explanation-box" class="explanation-box hidden">
+        <span style="font-size: 18px;">ℹ️</span>
+        <div class="explanation-content">
+          <h4>EXPLANATION</h4>
+          <p id="explanation-text">Explanation content...</p>
+        </div>
+      </div>
+
+      <footer class="footer-row">
+        <button id="prev-btn" class="btn-secondary">
+          ← Previous
+        </button>
+        <div class="shortcut-hints">
+          Shortcuts: [A-D / 1-4] Select | [Space/Enter] Next | [Backspace] Previous | [↑/↓] Navigate
+        </div>
+        <button id="next-btn" class="btn-primary">
+          <span>Next Question</span> ➔
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== RESULT SCREEN ==================== -->
+    <section id="result-screen" class="screen hidden">
+      <span class="kicker" style="color: var(--accent); font-weight: 700;">QUIZ COMPLETED</span>
+      
+      <div id="score-summary-card" class="score-summary-card">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <h2 class="section-title">Review Answers</h2>
+
+      <div id="review-list" class="review-list">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <div style="display: flex; justify-content: center; gap: 16px; margin-top: 10px;">
+        <button id="result-menu-btn" class="btn-secondary">
+          🏠 Back to Menu
+        </button>
+        <button id="retake-btn" class="btn-primary">
+          🔄 Retake Quiz
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- JavaScript Scripts -->
+  <script src="js/questions.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
